@@ -1,0 +1,11 @@
+import { pool } from "./pool";
+
+export async function q<T = any>(text: string, params: any[] = []): Promise<T[]> {
+  const res = await pool.query(text, params);
+  return res.rows as T[];
+}
+
+export async function qOne<T = any>(text: string, params: any[] = []): Promise<T | null> {
+  const rows = await q<T>(text, params);
+  return rows[0] ?? null;
+}
